@@ -1,0 +1,43 @@
+classDiagram
+    class User {
+        +number Id
+        +string name
+        +string email
+        -string Password
+        #string Phone
+        +number age
+        +NoteBook[] notebooks
+        +displayInfo() void
+        +addNotebook(notebook) void
+    }
+
+    class Admin {
+        +manageNotes() void
+    }
+
+    class Note {
+        +number Id
+        +string title
+        +string content
+        +User userId
+        +preview() string
+    }
+
+    class NoteBook {
+        -Note[] notes
+        +addNote(note) void
+        +removeNote(noteId) void
+        +getAllNotes() Note[]
+    }
+
+    class Storage~T~ {
+        -T[] items
+        +addItem(item) void
+        +removeItem(item) void
+        +getAllItems() T[]
+    }
+
+    User <|-- Admin : Inheritance
+    User "1" o-- "0..*" NoteBook : Aggregation
+    NoteBook "1" *-- "0..*" Note : Composition
+    User "1" <-- "0..*" Note : Association
